@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+@theme {
+  --color-bg-deep: #0B0F19;
+  --color-bg-panel: #1A2235;
+  --color-bg-card: #1E2A3A;
+  --color-border: #2A3A4E;
+
+  --color-primary: #3B82F6;
+  --color-primary-dim: #2563EB;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-critical: #F43F5E;
+  --color-info: #06B6D4;
+
+  /* Node type colors (matching existing viz.py palette) */
+  --color-node-account: #95a5a6;
+  --color-node-iam-user: #3498db;
+  --color-node-iam-role: #e67e22;
+  --color-node-iam-policy: #9b59b6;
+  --color-node-ec2: #2ecc71;
+  --color-node-sg: #f1c40f;
+  --color-node-internet: #e74c3c;
+  --color-node-s3: #1abc9c;
+  --color-node-secret: #e91e63;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-deep);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3A4A5E; }
+
+/* ── vis-network overrides ─────────────────────────────────── */
+.vis-network canvas { outline: none; }
+
+/* ── Animations ────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px rgba(59, 130, 246, 0.3); }
+  50% { box-shadow: 0 0 16px rgba(59, 130, 246, 0.6); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-fade-in { animation: fade-in 0.3s ease-out; }
